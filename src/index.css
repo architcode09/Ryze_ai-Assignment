@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body {
+  @apply bg-white text-black dark:bg-black dark:text-white;
+}
+
+/* ---------------------------------
+   GLOBAL BEHAVIOR & BASE FEEL
+----------------------------------*/
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------------
+   MARQUEE / SCROLL ANIMATION
+----------------------------------*/
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  display: flex;
+  width: max-content;
+  animation: scroll 12s linear infinite;
+}
+
+/* Responsive marquee speed */
+@media (max-width: 768px) {
+  .animate-scroll {
+    animation-duration: 18s;
+  }
+}
+
+/* ---------------------------------
+   SCROLLBAR (CLEAN SAAS LOOK)
+----------------------------------*/
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ---------------------------------
+   TYPOGRAPHY POLISH
+----------------------------------*/
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+}
+
+p {
+  line-height: 1.7;
+}
+
+/* ---------------------------------
+   CARD INTERACTIONS (GLOBAL)
+----------------------------------*/
+.card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+/* Mobile: reduce motion */
+@media (max-width: 640px) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------------------------------
+   IMAGE INTERACTION
+----------------------------------*/
+.image-hover {
+  transition: transform 0.6s ease;
+}
+
+.image-hover:hover {
+  transform: scale(1.05);
+}
+
+/* ---------------------------------
+   CTA BUTTON EFFECT
+----------------------------------*/
+.cta-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.25),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.cta-btn:hover::after {
+  transform: translateX(100%);
+}
+
+/* ---------------------------------
+   INPUT FOCUS (PREMIUM TOUCH)
+----------------------------------*/
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+/* ---------------------------------
+   SECTION SPACING CONSISTENCY
+----------------------------------*/
+section {
+  scroll-margin-top: 80px;
+}
+
+/* ---------------------------------
+   SUBTLE FADE-IN UTILITY (OPTIONAL)
+----------------------------------*/
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
